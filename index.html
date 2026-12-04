@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>テキスト共有</title>
+<style>
+body {
+  font-family: sans-serif;
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #f4f6fa;
+}
+textarea {
+  width: 100%;
+  height: 180px;
+  box-sizing: border-box;
+  padding: 12px;
+  font-size: 16px;
+}
+button {
+  padding: 12px 20px;
+  margin: 10px 5px 10px 0;
+  cursor: pointer;
+}
+#result {
+  background: white;
+  padding: 15px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+<body>
+
+<h1>📝 テキスト共有</h1>
+<p>文章を入力してURLを作ろう！</p>
+
+<textarea id="input" placeholder="ここに文章を入力"></textarea>
+<br>
+<button onclick="createLink()">URLを作成</button>
+<button onclick="copyLink()">URLをコピー</button>
+
+<p id="link"></p>
+<h2>共有された文章</h2>
+<div id="result"></div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const sharedText = params.get("text");
+
+if (sharedText !== null) {
+  document.getElementById("result").textContent = sharedText;
+}
+
+let createdURL = "";
+
+function createLink() {
+  const text = document.getElementById("input").value;
+  createdURL = location.origin + location.pathname +
+    "?text=" + encodeURIComponent(text);
+  document.getElementById("link").textContent = createdURL;
+}
+
+function copyLink() {
+  if (!createdURL) {
+    alert("先にURLを作成してね！");
+    return;
+  }
+  navigator.clipboard.writeText(createdURL)
+    .then(() => alert("URLをコピーしたよ！"))
+    .catch(() => alert("URLを選択して手動でコピーしてね！"));
+}
+</script>
+
+</body>
+</html>
